@@ -63,7 +63,7 @@ function makeOpponents(
  */
 export const boboGame3Replay: GuidedReplayCase = {
   id: "bobo-BV1n2VA61EeZ-g3",
-  title: "波波实战第 3 局：看堂子拆搭 + 听口两度转换",
+  title: "波波实战第 3 局 · 成都血战",
   subtitle:
     "一局看完：定缺定位 → 直杠定调 → 见三张7万果断拆5万 → 拒贪大对子跑路 → 碰6万换单钓 → 反换3筒吃杠上炮",
   sourceLabel: "B站 · BV1n2VA61EeZ",
@@ -109,7 +109,7 @@ export const boboGame3Replay: GuidedReplayCase = {
       timestamp: "03:41",
       isKeyDecision: true,
       tableEvent:
-        "13 张起手完毕（本局无换三张，直接定缺）。分布：6 张万、5 张筒（含 7筒 一坎）、仅 2 张条（一对 3条）。",
+        "13 张起手完毕（无换三张，直接定缺），看清三门手牌后选出你的缺门。",
       wallRemaining: 55,
       hand: [
         w(2),
@@ -152,7 +152,7 @@ export const boboGame3Replay: GuidedReplayCase = {
       isKeyDecision: false,
       forcedSingleChoice: true,
       tableEvent:
-        "各家定缺亮明：上家、对家缺万，下家与本家缺条。本家摸入 5万 连成 56万，按规则必须先打缺门 3条。",
+        "各家定缺亮明：上家、对家缺万，下家与本家缺条。本家摸入 5万，按规则须先打缺门 3条。",
       wallRemaining: 50,
       hand: [
         w(2),
@@ -195,7 +195,7 @@ export const boboGame3Replay: GuidedReplayCase = {
       isKeyDecision: false,
       forcedSingleChoice: true,
       tableEvent:
-        "下家碰 9筒、对家碰 9条；本家摸入 1筒 成 124筒，打出最后一张 3条 完成清缺。",
+        "下家碰 9筒、对家碰 9条；本家摸入 1筒，打出最后一张 3条 完成清缺。",
       wallRemaining: 45,
       hand: [
         w(2),
@@ -247,7 +247,7 @@ export const boboGame3Replay: GuidedReplayCase = {
       timestamp: "03:57",
       isKeyDecision: true,
       tableEvent:
-        "对家小张（缺万）打出 7筒！手里正好有一坎 7筒：直杠收杠钱并补摸 1 张，还是过牌保留万子清一色可能？",
+        "对家小张（缺万）打出 7筒，手里正好有一坎 7筒：直杠还是过牌？",
       wallRemaining: 43,
       hand: [
         w(2),
@@ -303,8 +303,7 @@ export const boboGame3Replay: GuidedReplayCase = {
       stageTag: "牌效拆搭",
       timestamp: "04:03",
       isKeyDecision: true,
-      tableEvent:
-        "直杠 7筒 后补摸到 1筒（形成 1124筒）。当前万子 2235689万、筒子 1124筒，搭子溢出，先拆哪张？",
+      tableEvent: "直杠 7筒 后补摸 1筒，当前手牌搭子已满，请选择要打出的一张。",
       wallRemaining: 42,
       hand: [w(2), w(2), w(3), w(5), w(6), w(8), w(9), b(1), b(1), b(2), b(4)],
       drawnTile: b(1),
@@ -336,13 +335,13 @@ export const boboGame3Replay: GuidedReplayCase = {
       stepNumber: 6,
       kind: "respond",
       stepLabel: "下家已胡走，1筒碰不碰？",
-      stageTag: "中盘提速",
+      stageTag: "中盘决策",
       timestamp: "04:35",
       isKeyDecision: true,
       skipNote:
-        "04:06–04:34 无变化摸打省略：期间上家碰 8筒、对家碰 4条，上家打 2万 被下家点胡退场，对家连打筒子露出条子清一色信号。",
+        "04:06–04:34 省略无变化摸打：期间上家碰 8筒、对家碰 4条，上家打 2万 被下家点胡退场，对家连打筒子。",
       tableEvent:
-        "下家已点胡 2万 退场，对家小张接连打出 6筒、5筒，现在又打出 1筒！手里有一对 1筒，碰不碰？",
+        "下家已点胡 2万 退场，对家小张连打 6筒、5筒 后又打出 1筒，手有一对 1筒：碰还是过？",
       wallRemaining: 28,
       hand: [w(2), w(2), w(3), w(5), w(6), w(8), b(1), b(1), b(2), b(4)],
       melds: [meldKong(b(7), 2, "direct")],
@@ -388,12 +387,11 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "after-pung-1tong-cut-8wan",
       stepNumber: 7,
       kind: "discard",
-      stepLabel: "碰 1筒 后清理孤张",
+      stepLabel: "碰 1筒 后出牌",
       stageTag: "牌效拆搭",
       timestamp: "04:36",
       isKeyDecision: false,
-      tableEvent:
-        "碰下 1筒 后手牌剩 8 张：223万、56万、8万、24筒。选一张打出进入干净的一向听。",
+      tableEvent: "碰下 1筒 后手牌剩 8 张，请选一张打出。",
       wallRemaining: 28,
       hand: [w(2), w(2), w(3), w(5), w(6), w(8), b(2), b(4)],
       melds: [meldKong(b(7), 2, "direct"), meldPung(b(1), 2)],
@@ -431,12 +429,12 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "draw-6wan-cut-5wan",
       stepNumber: 8,
       kind: "discard",
-      stepLabel: "摸 6万 成对：看堂子拆哪张？",
-      stageTag: "看堂子算余张",
+      stepLabel: "摸入 6万，怎么拆搭？",
+      stageTag: "中盘拆搭",
       timestamp: "04:46",
       isKeyDecision: true,
       tableEvent:
-        "对家摸到 2条 都直接打出（疑似条子清一色已下叫）！本家摸入 6万 变 223万 + 566万 + 24筒。扫一眼桌面：堂子已现 3 张 7万！",
+        "对家小张刚摸打 2条，本家随后摸入 6万。结合桌面公开信息，选择这手要打的牌。",
       wallRemaining: 24,
       hand: [w(2), w(2), w(3), w(5), w(6), w(6), b(2), b(4)],
       drawnTile: w(6),
@@ -477,12 +475,12 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "draw-4tong-avoid-greed",
       stepNumber: 9,
       kind: "discard",
-      stepLabel: "摸 4筒 成对：贪大对子还是跑路？",
-      stageTag: "大局观防贪",
+      stepLabel: "摸入 4筒 成对，怎么取舍？",
+      stageTag: "中盘取舍",
       timestamp: "04:57",
       isKeyDecision: true,
       tableEvent:
-        "摸入 4筒 成后对！手牌 223万 + 66万 + 244筒：已有三对可转大对子，但对家条子清一色已下叫！",
+        "本家摸入 4筒 成对，对家又打出 5条。结合桌面局势，选择这手要打的牌。",
       wallRemaining: 21,
       hand: [w(2), w(2), w(3), w(6), w(6), b(2), b(4), b(4)],
       drawnTile: b(4),
@@ -523,14 +521,14 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "draw-2wan-tenpai",
       stepNumber: 10,
       kind: "discard",
-      stepLabel: "摸 2万 成坎，正式下叫！",
+      stepLabel: "摸 2万 成坎，选张下叫",
       stageTag: "听牌阶段",
       timestamp: "05:24",
       isKeyDecision: false,
       skipNote:
         "05:05–05:23 省略无变化摸打：期间上家孙姐连摸并打出三张 4万，本家手牌未变，直到本轮摸到第三张 2万 成暗刻。",
       tableEvent:
-        "上家孙姐把 4万 几乎摸光，幸好本家自己摸起第三张 2万 成刻子！切出一张立刻下叫。",
+        "上家孙姐连打三张 4万，本家随后摸入第三张 2万。请选一张打出。",
       wallRemaining: 14,
       hand: [w(2), w(2), w(2), w(3), w(6), w(6), b(2), b(4)],
       drawnTile: w(2),
@@ -571,12 +569,12 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "pung-6wan-upgrade",
       stepNumber: 11,
       kind: "respond",
-      stepLabel: "听口博弈 ①：6万来了，碰不碰换单钓？",
+      stepLabel: "上家打出 6万，碰还是过？",
       stageTag: "听口博弈",
       timestamp: "05:35",
       isKeyDecision: true,
       tableEvent:
-        "本家正卡听 3筒，此时上家孙姐（缺万）打出 6万！过牌继续卡 3筒，还是碰 6万 换单钓 2筒（顺带升对对胡）？",
+        "本家当前卡听 3筒，上家孙姐（缺万）打出 6万。选择碰牌还是过牌？",
       wallRemaining: 12,
       hand: [w(2), w(2), w(2), w(6), w(6), b(2), b(4)],
       melds: [meldKong(b(7), 2, "direct"), meldPung(b(1), 2)],
@@ -633,12 +631,11 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "after-pung-6wan-cut-4tong",
       stepNumber: 12,
       kind: "discard",
-      stepLabel: "单钓二选一：留 2筒 还是留 4筒？",
+      stepLabel: "碰 6万 后，打出哪张？",
       stageTag: "听口博弈",
       timestamp: "05:39",
       isKeyDecision: true,
-      tableEvent:
-        "碰下 6万 已成对对胡听口！手里剩 222万 + 2筒 + 4筒，切 4筒 单钓 2筒，还是切 2筒 单钓 4筒？",
+      tableEvent: "碰下 6万 后手牌剩 5 张，请结合桌面余张与番型选出一张打出。",
       wallRemaining: 12,
       hand: [w(2), w(2), w(2), b(2), b(4)],
       melds: [
@@ -681,14 +678,14 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "draw-3tong-switch-wait",
       stepNumber: 13,
       kind: "discard",
-      stepLabel: "听口博弈 ②：摸到 3筒，换不换单钓 3筒？",
+      stepLabel: "残局 1v1：摸入 3筒，打哪张？",
       stageTag: "听口博弈",
       timestamp: "05:54",
       isKeyDecision: true,
       skipNote:
         "05:45–05:52 省略：上家孙姐摸到 5条 点走对家小张，场上只剩本家与上家 1v1 血战，本家随后摸到 3筒。",
       tableEvent:
-        "对家条子清一色已被上家点走，残局 1v1！本家竟然摸起了之前担心绝张的 3筒——守 2筒，还是打 2筒 反换单钓 3筒？",
+        "对家已被上家点胡退场，场上只剩 1v1；本家随后摸入 3筒，选择打出哪张？",
       wallRemaining: 6,
       hand: [w(2), w(2), w(2), b(2), b(3)],
       drawnTile: b(3),
@@ -749,12 +746,11 @@ export const boboGame3Replay: GuidedReplayCase = {
       id: "final-ron-3tong",
       stepNumber: 14,
       kind: "respond",
-      stepLabel: "绝杀收官：上家补杠 8筒 杠上炮点出 3筒！",
+      stepLabel: "终盘响应",
       stageTag: "收官绝杀",
       timestamp: "06:06",
       isKeyDecision: true,
-      tableEvent:
-        "上家孙姐摸到第四张 8筒 开弯雨（补杠），杠上补摸起 3筒 被迫打出——精准命中刚才反换的单钓 3筒！",
+      tableEvent: "上家孙姐补杠 8筒 后打出 3筒，请选择响应动作。",
       wallRemaining: 4,
       hand: [w(2), w(2), w(2), b(3)],
       melds: [

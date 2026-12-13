@@ -378,6 +378,7 @@ export function GuidedReplayStage({ replay }: { replay: GuidedReplayCase }) {
         <div className="replayStepper" role="list" aria-label="对局步骤">
           {replay.steps.map((item, idx) => {
             const ans = answers[item.id];
+            const canPreviewLabel = idx <= stepIndex || Boolean(ans);
             const matched =
               ans &&
               guidedActionKey(ans) === guidedActionKey(item.streamerAction);
@@ -394,8 +395,16 @@ export function GuidedReplayStage({ replay }: { replay: GuidedReplayCase }) {
                 key={item.id}
                 type="button"
                 className={`replayStepDot ${stateClass} ${item.isKeyDecision ? "is-key" : ""} ${item.forcedSingleChoice ? "is-forced" : ""}`}
-                title={`第 ${item.stepNumber} 步（${item.timestamp}）${item.stepLabel}${item.isKeyDecision ? " · 关键手" : ""}`}
-                aria-label={`跳到第 ${item.stepNumber} 步：${item.stepLabel}`}
+                title={
+                  canPreviewLabel
+                    ? `第 ${item.stepNumber} 步（${item.timestamp}）${item.stepLabel}${item.isKeyDecision ? " · 关键手" : ""}`
+                    : `第 ${item.stepNumber} 步（${item.timestamp}）${item.isKeyDecision ? " · 关键手" : ""}`
+                }
+                aria-label={
+                  canPreviewLabel
+                    ? `跳到第 ${item.stepNumber} 步：${item.stepLabel}`
+                    : `跳到第 ${item.stepNumber} 步`
+                }
                 aria-current={idx === stepIndex ? "step" : undefined}
                 onClick={() => {
                   setStepIndex(idx);
@@ -614,10 +623,10 @@ export function GuidedReplayStage({ replay }: { replay: GuidedReplayCase }) {
                     </strong>
                     <p>
                       {step.kind === "choose-missing"
-                        ? "点击上方「缺万 / 缺条 / 缺筒」按钮选出你的定缺，选完立即就地对比主播原话与数学算账。"
+                        ? "点击上方「缺万 / 缺条 / 缺筒」选出定缺，选完就地对比主播原话与数学算账。"
                         : step.kind === "respond"
-                          ? "点击上方响应按钮做出选择，选完立即展开「你的选择 vs 数学牌效 vs 主播实战」三方对照。"
-                          : "直接点击下方亮起的手牌出牌，选完立即展开「你的选择 vs 数学牌效 vs 主播实战」三方对照。"}
+                          ? "点击上方响应按钮做出选择，选完就地展开「你 vs 数学牌效 vs 主播实战」三方对照。"
+                          : "直接点击下方亮起手牌出牌，选完就地展开「你 vs 数学牌效 vs 主播实战」三方对照。"}
                     </p>
                   </div>
                 </div>

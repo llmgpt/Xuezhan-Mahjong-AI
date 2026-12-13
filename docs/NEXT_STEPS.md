@@ -2,19 +2,16 @@
 
 ## 当前状态
 
-- 已完成仓库大瘦身并全面转向**「血战到底 · 实战打谱」**：移除自由对局 UI、自动托管、中文语音报牌、Pyodide `V10` 运行时（`src/strategy/`、`vendor/`）及离线策略评测脚本，首页直接打开即进入实战打谱，生产构建大幅轻量化。
-- 已上线首局真实公开实战牌谱（[boboGame3.ts](../src/replay/cases/boboGame3.ts)，B 站 `BV1n2VA61EeZ` 第 3 局 14 步），完成牌数守恒与实时扣桌牌算账校验（[engine.ts](../src/replay/engine.ts)、[replay.test.ts](../src/replay/replay.test.ts)）。
-- 已完成首轮全盘 14 步实玩发现的 5 项体验修复（[GuidedReplayStage.tsx](../src/components/GuidedReplayStage.tsx)、[style.css](../src/style.css)）：
-  - 右侧「主播实战」严格拆分为 **「原视频原话」** 与 **「补充牌理」** 两栏；
-  - `衔接说明` 独立居中展示且约束动作栏宽度，不再压到左桌沿；
-  - 移除弃牌步重复的跳过按钮，修正第 1 步按钮位置提示；
-  - 唯一合法清缺手（第 2、3 步）支持一键或 `Enter` 秒过，全盘「下一步」按钮标明 `Enter` 快捷键提示。
+- 已完成 `fix/compact-desktop-replay-ux` 分支上针对真实桌面可视区的 4 项修复与盲选体验打磨：
+  - 将浏览器标签页标题更新为 `血战到底 · 实战打谱`（[index.html](../index.html)）；
+  - 消除 [boboGame3.ts](../src/replay/cases/boboGame3.ts) 顶栏局名、各步 `tableEvent` 与 [GuidedReplayStage.tsx](../src/components/GuidedReplayStage.tsx) 未作答圆点提示的提前剧透；
+  - 重构 [style.css](../src/style.css) 牌桌中上部文字对比度、本家副露与手牌左右并排布局、单行定缺按钮与单行提示条，优先保障 `1280×630` 矮屏净可视区全状态不挤不裁切；
+  - 将「**首检 `1280×630` + 常规 `1440×900`**」双视口与 5 类状态走查基准固化进 [AGENTS.md](../AGENTS.md) 与 [ENGINEERING.md](ENGINEERING.md)。
 
 ## 下一步建议
 
-1. **玩家实机试玩第 3 局**：完整打完 14 步，确认瘦身后的打谱节奏与原话分栏体感。
+1. **小斯实机验收**：在当前分支 `fix/compact-desktop-replay-ux` 实机走一遍第 3 局，确认 `1280×630` 真实窗口观感满意后再合回 `main`。
 2. **扩充对局库至 3 局**：拆入 `BV1n2VA61EeZ` 第 1 局（清一色换宽听）与第 2 局（清一色听口二选一），增加顶栏选局切换器。
-3. **合回主干**：验收满意后按分支收尾流程合回 `main` 并清理工作分支。
 
 ## 阻塞项
 
@@ -22,4 +19,4 @@
 
 ## 完成标准
 
-- 精简后完整通过 `npm run check`（格式、Lint、TypeScript、文档守卫、全量 Vitest 单测与生产构建），并在桌面端 `1440×900` / `1280×720` 完成全盘关键步目视复验（0 控制台报错、无遮挡截断）。
+- 完整通过 `npm run check`（格式、Lint、TypeScript、文档守卫、全量 Vitest 单测与生产构建），并在 `1280×630`（首检）与 `1440×900`（常规）双视口下完成定缺、盲选、展开对照、跳过步、复盘总结全状态目视复验（0 控制台报错、无遮挡截断）。
