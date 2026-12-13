@@ -1,7 +1,26 @@
+import type { ResponseChoice } from "./game";
 import { isWinningHand } from "./rules";
 import type { Meld } from "./scoring";
 import { labelOf, suitOf, type Suit, type Tile } from "./tiles";
 import type { PlayerView } from "./view";
+
+export type PlayerAction =
+  | { type: "discard"; tile: Tile }
+  | { type: "win" }
+  | { type: "kong"; kind: "concealed" | "added"; tile: Tile }
+  | { type: "respond"; choice: ResponseChoice };
+
+export type DecisionAction =
+  | PlayerAction
+  | { type: "exchange"; tiles: Tile[] }
+  | { type: "missing"; suit: Suit };
+
+export function actionKey(action: PlayerAction): string {
+  if (action.type === "respond") return `respond:${action.choice}`;
+  if (action.type === "kong") return `kong:${action.kind}:${action.tile}`;
+  if (action.type === "discard") return `discard:${action.tile}`;
+  return "win";
+}
 
 export interface DiscardAdvice {
   tile: Tile;
@@ -107,6 +126,16 @@ export function publicCounts(view: PlayerView): number[] {
     for (const item of opponent.discards) counts[item] += 1;
     for (const meld of opponent.melds)
       counts[meld.tile] += meld.type === "kong" ? 4 : 3;
+  }
+  return counts;
+}
+
+export function candidatePublicCounts(view: PlayerView): number[] {
+  const counts = publicCounts(view);
+  for (const exposed of view.publicTiles ?? []) {
+    if (exposed.kind === "self-win" && exposed.seat !== view.seat) {
+      counts[exposed.tile] += 1;
+    }
   }
   return counts;
 }

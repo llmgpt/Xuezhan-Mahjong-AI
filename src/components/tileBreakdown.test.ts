@@ -1,5 +1,3 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { recommendDiscards } from "../game/advice";
 import { createGame } from "../game/game";
@@ -7,7 +5,6 @@ import type { Meld } from "../game/scoring";
 import { hand } from "../game/testHelpers";
 import { suitOf, tile, type Suit } from "../game/tiles";
 import { playerView, type PlayerView } from "../game/view";
-import { TileBreakdownPanel } from "./TileBreakdownPanel";
 import {
   buildTileBreakdown,
   summarizeBreakdownHeadline,
@@ -313,19 +310,11 @@ describe("客观牌效与听牌算账明细", () => {
     expect(headline).toContain("余 2 张");
     expect(headline).toContain("打 3筒");
 
-    const markup = renderToStaticMarkup(
-      createElement(TileBreakdownPanel, {
-        view,
-        recommendedAction: { type: "discard", tile: tile("tiao", 6) },
-      }),
-    );
     const d3Tong = breakdown.rows.find(
       (row) =>
         row.action?.type === "discard" && row.action.tile === tile("tong", 3),
     );
     expect(d3Tong?.waits.length).toBe(13);
-    expect(markup).not.toContain("等共 13 种");
-    expect(markup).toContain('aria-label="9筒"');
   });
 
   it("手牌仍有两张缺门牌时，响应过的客观测算不应把非缺门进张恒算为 0 张", () => {

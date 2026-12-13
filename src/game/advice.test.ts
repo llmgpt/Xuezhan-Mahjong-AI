@@ -1,11 +1,42 @@
 import { describe, expect, it } from "vitest";
 import { estimateShanten, recommendDiscards } from "./advice";
-import { chooseBotExchange } from "./bot";
-import { completeExchange, completeMissing } from "./demo";
-import { createGame } from "./game";
+import {
+  chooseExchange,
+  chooseMissing,
+  createGame,
+  type GameState,
+} from "./game";
 import { hand } from "./testHelpers";
-import { suitOf, tile, type Suit } from "./tiles";
+import { suitOf, tile, type Suit, type Tile } from "./tiles";
 import { playerView, type PlayerView } from "./view";
+
+function pickThreeSameSuit(tiles: readonly Tile[]): Tile[] {
+  for (const suit of ["wan", "tiao", "tong"] as const) {
+    const group = tiles.filter((item) => suitOf(item) === suit);
+    if (group.length >= 3) return group.slice(0, 3);
+  }
+  throw new Error("未找到三张同花色");
+}
+
+function finishOpening(
+  initial: GameState,
+  humanExchange: Tile[],
+  humanMissing: Suit,
+): GameState {
+  let state = chooseExchange(initial, 0, humanExchange);
+  for (const seat of [1, 2, 3]) {
+    state = chooseExchange(
+      state,
+      seat,
+      pickThreeSameSuit(state.players[seat].hand),
+    );
+  }
+  state = chooseMissing(state, 0, humanMissing);
+  for (const seat of [1, 2, 3]) {
+    state = chooseMissing(state, seat, "tong");
+  }
+  return state;
+}
 
 function adviceView(notation: string, missing: Suit): PlayerView {
   const owned = hand(notation);
@@ -33,8 +64,11 @@ function adviceView(notation: string, missing: Suit): PlayerView {
 describe("受限玩家视图", () => {
   it("仅公开自己的手牌和对手的公开牌面", () => {
     let state = createGame(42);
-    state = completeExchange(state, chooseBotExchange(state.players[0].hand));
-    state = completeMissing(state, "wan");
+    state = finishOpening(
+      state,
+      pickThreeSameSuit(state.players[0].hand),
+      "wan",
+    );
     const view = playerView(state, 0);
     expect(view.hand).toEqual(state.players[0].hand);
     expect(view.wallRemaining).toBe(state.wall.length);
@@ -167,8 +201,7 @@ describe("可解释出牌建议", () => {
     const exchange = state.players[0].hand
       .filter((item) => suitOf(item) === "tiao")
       .slice(0, 3);
-    state = completeExchange(state, exchange);
-    state = completeMissing(state, "wan");
+    state = finishOpening(state, exchange, "wan");
     const view = playerView(state, 0);
     const advice = recommendDiscards(view);
     expect(advice.length).toBeGreaterThanOrEqual(2);
@@ -188,7 +221,7 @@ describe("可解释出牌建议", () => {
     const exchange = state.players[0].hand
       .filter((item) => suitOf(item) === "tiao")
       .slice(0, 3);
-    state = completeMissing(completeExchange(state, exchange), "wan");
+    state = finishOpening(state, exchange, "wan");
     const original = recommendDiscards(playerView(state, 0));
     const hidden = structuredClone(state);
     hidden.players[1].hand.reverse();

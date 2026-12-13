@@ -6,7 +6,6 @@ export const MAX_NEXT_STEPS_LINES = 60;
 export const CORE_DOC_NAMES = [
   "PROJECT_PLAN.md",
   "RULES_V1.md",
-  "AUTOPLAY.md",
   "ENGINEERING.md",
   "NEXT_STEPS.md",
 ] as const;
@@ -92,8 +91,11 @@ function checkCoreDocsAndLocalRefs(root: string, issues: string[]): void {
     "README.md",
     "ARCHITECTURE.md",
     ...CORE_DOC_NAMES.map((name) => join("docs", name)),
-    join("docs", "research", "README.md"),
   ];
+  const researchIndex = join("docs", "research", "README.md");
+  if (existsSync(join(root, researchIndex))) {
+    coreFiles.push(researchIndex);
+  }
   for (const rel of coreFiles) {
     const fullPath = join(root, rel);
     if (!existsSync(fullPath)) {

@@ -1,7 +1,10 @@
-import { actionKey } from "../game/actionAdvice";
-import { estimateShanten, estimateStructuralShanten } from "../game/advice";
-import { candidatePublicCounts } from "../game/candidateEvaluation";
-import type { DecisionAction } from "../game/decision";
+import {
+  actionKey,
+  candidatePublicCounts,
+  estimateShanten,
+  estimateStructuralShanten,
+  type DecisionAction,
+} from "../game/advice";
 import {
   evaluateWin,
   waitingTiles,

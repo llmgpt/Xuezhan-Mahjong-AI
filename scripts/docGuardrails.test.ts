@@ -23,7 +23,6 @@ function createTempRepo(): string {
   );
   writeFileSync(join(root, "docs", "PROJECT_PLAN.md"), "# 计划\n");
   writeFileSync(join(root, "docs", "RULES_V1.md"), "# 规则\n");
-  writeFileSync(join(root, "docs", "AUTOPLAY.md"), "# 托管\n");
   writeFileSync(
     join(root, "docs", "ENGINEERING.md"),
     "# 工程\n\n- 不在核心文档中把 `local/` 目录当作证据来源。\n",
